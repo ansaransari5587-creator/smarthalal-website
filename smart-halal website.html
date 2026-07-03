@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>SmartHalal Meals — Premium Halal Meals, Delivered Fresh Daily</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #0A2E1E;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(212,175,55,0.05);
+            flex-wrap: wrap;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            background: rgba(10,46,30,0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #D4AF37;
+            letter-spacing: 3px;
+        }
+        .logo span { color: #F9E076; }
+        .nav {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.4);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .nav a:hover { color: #D4AF37; }
+        .nav .cta {
+            background: #D4AF37;
+            color: #0A2E1E;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .nav .cta:hover { background: #F9E076; transform: translateY(-2px); }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 0 50px 0;
+            gap: 40px;
+            flex-wrap: wrap;
+            min-height: 80vh;
+        }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212,175,55,0.04);
+            border: 1px solid rgba(212,175,55,0.08);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .hero-text .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: #7ED957;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #D4AF37;
+        }
+        .hero-text h1 span { color: #F9E076; }
+        .hero-text p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.4);
+            margin: 18px 0 28px 0;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+        .hero-text .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-primary {
+            background: #D4AF37;
+            color: #0A2E1E;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+            box-shadow: 0 8px 30px rgba(212,175,55,0.15);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: #F9E076; transform: translateY(-3px); box-shadow: 0 12px 40px rgba(212,175,55,0.25); }
+        .btn-secondary {
+            background: transparent;
+            color: #D4AF37;
+            padding: 14px 38px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+            border: 1px solid rgba(212,175,55,0.15);
+            cursor: pointer;
+        }
+        .btn-secondary:hover { border-color: #D4AF37; background: rgba(212,175,55,0.04); transform: translateY(-3px); }
+
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255,255,255,0.01);
+            border-radius: 24px;
+            padding: 30px 20px;
+            border: 1px solid rgba(212,175,55,0.04);
+            text-align: center;
+        }
+        .hero-image .icon-big { font-size: 80px; }
+        .hero-image h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #D4AF37;
+            margin-top: 6px;
+        }
+        .hero-image p { color: rgba(255,255,255,0.15); font-size: 13px; margin-top: 4px; }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #D4AF37;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .section-sub {
+            text-align: center;
+            color: rgba(255,255,255,0.08);
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, #D4AF37, #F9E076);
+            margin: 6px auto 20px auto;
+            border-radius: 2px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .stats-grid .stat .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        .stats-grid .stat .label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.15);
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            padding: 20px 0;
+        }
+        .why-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 16px;
+            padding: 22px 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .why-card:hover { border-color: rgba(212,175,55,0.12); transform: translateY(-4px); }
+        .why-card .icon { font-size: 34px; }
+        .why-card .label { font-size: 14px; font-weight: 500; color: #F9E076; margin-top: 6px; }
+        .why-card .desc { font-size: 11px; color: rgba(255,255,255,0.15); margin-top: 2px; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            padding: 10px 0;
+        }
+        .menu-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .menu-card:hover { border-color: rgba(212,175,55,0.08); transform: translateY(-3px); }
+        .menu-card .food-img {
+            width: 100%;
+            max-width: 200px;
+            height: 140px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin: 0 auto 10px auto;
+            display: block;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.04);
+        }
+        .menu-card .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: #F9E076;
+            margin-top: 4px;
+        }
+        .menu-card .nutrition {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.2);
+            margin: 6px 0;
+        }
+        .menu-card .nutrition strong { color: #D4AF37; font-weight: 600; }
+        .menu-card .badge {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 30px;
+            background: rgba(212,175,55,0.04);
+            border: 1px solid rgba(212,175,55,0.08);
+            color: rgba(255,255,255,0.2);
+        }
+        .menu-card .badge.gold { color: #D4AF37; border-color: rgba(212,175,55,0.1); }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            padding: 10px 0;
+        }
+        .plan-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        .plan-card:hover { border-color: rgba(212,175,55,0.12); transform: translateY(-6px); }
+        .plan-card.popular { border-color: #D4AF37; background: rgba(212,175,55,0.02); }
+        .plan-card.ultra { border-color: #D4AF37; background: rgba(212,175,55,0.03); }
+        .plan-card .badge {
+            position: absolute;
+            top: -10px;
+            right: 14px;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 14px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+        .badge-popular { background: #D4AF37; color: #0A2E1E; }
+        .badge-vip { background: #D4AF37; color: #0A2E1E; }
+        .badge-limited { background: rgba(212,175,55,0.1); color: #D4AF37; border: 1px solid rgba(212,175,55,0.1); }
+        .plan-card .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #F9E076;
+        }
+        .plan-card .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin: 4px 0;
+        }
+        .plan-card .price small {
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.15);
+        }
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0;
+        }
+        .plan-card ul li {
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+            padding: 4px 0;
+        }
+        .plan-card .btn-plan {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 10px 32px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .plan-card .btn-plan:hover { background: #D4AF37; color: #0A2E1E; }
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .popup-overlay.active { display: flex; }
+        .popup-content {
+            background: #0A2E1E;
+            border: 2px solid #D4AF37;
+            border-radius: 24px;
+            padding: 40px 45px 35px 45px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+        .popup-close {
+            position: absolute;
+            top: 14px;
+            right: 20px;
+            font-size: 28px;
+            color: rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+        }
+        .popup-close:hover { color: #D4AF37; }
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #D4AF37;
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+        .popup-content .price-pop {
+            font-size: 26px;
+            font-weight: 700;
+            color: #D4AF37;
+        }
+        .popup-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0;
+        }
+        .popup-content ul li {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .popup-content ul li::before {
+            content: '◆';
+            color: #D4AF37;
+            font-size: 8px;
+            position: absolute;
+            left: 0;
+            top: 6px;
+        }
+        .popup-content .btn-pop {
+            background: #D4AF37;
+            color: #0A2E1E;
+            padding: 12px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .popup-content .btn-pop:hover { background: #F9E076; transform: translateY(-2px); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            padding: 10px 0;
+        }
+        .gallery-item {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 14px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .gallery-item:hover { border-color: rgba(212,175,55,0.08); transform: translateY(-3px); }
+        .gallery-item .food-img {
+            width: 100%;
+            max-width: 120px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin: 0 auto 6px auto;
+            display: block;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.04);
+        }
+        .gallery-item .label { font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            padding: 10px 0;
+        }
+        .delivery-city {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 14px;
+            padding: 18px 14px;
+            text-align: center;
+        }
+        .delivery-city .city {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #F9E076;
+        }
+        .delivery-city .status {
+            font-size: 11px;
+            color: rgba(255,255,255,0.15);
+            margin-top: 2px;
+        }
+        .delivery-city .status .yes { color: #7ED957; }
+        .delivery-city .status .soon { color: #D4AF37; }
+
+        .payment-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .payment-item {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 1px;
+        }
+        .payment-item .icon { font-size: 20px; margin-right: 6px; }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 10px 0;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 16px;
+            padding: 20px 18px;
+            text-align: center;
+        }
+        .testimonial-card .stars { color: #D4AF37; font-size: 18px; letter-spacing: 2px; }
+        .testimonial-card .text {
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+            line-height: 1.6;
+            margin: 6px 0;
+        }
+        .testimonial-card .name { font-size: 13px; color: #F9E076; font-weight: 500; }
+
+        .cert-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            padding: 10px 0;
+        }
+        .cert-item {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 1px;
+        }
+        .cert-item .icon { font-size: 16px; margin-right: 6px; }
+
+        .final-cta {
+            background: rgba(212,175,55,0.02);
+            border: 1px solid rgba(212,175,55,0.04);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #D4AF37;
+        }
+        .final-cta p {
+            color: rgba(255,255,255,0.15);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin: 6px 0 18px 0;
+        }
+        .final-cta .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0 16px 0;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            margin-top: 20px;
+        }
+        .footer .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #D4AF37;
+            letter-spacing: 3px;
+        }
+        .footer .tag {
+            font-size: 12px;
+            color: rgba(255,255,255,0.05);
+            letter-spacing: 2px;
+            margin: 4px 0;
+        }
+        .footer .cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            justify-content: center;
+            font-size: 12px;
+            color: rgba(255,255,255,0.04);
+            margin: 8px 0;
+        }
+        .footer .copy {
+            font-size: 10px;
+            color: rgba(255,255,255,0.02);
+            letter-spacing: 1px;
+        }
+        .footer .contact {
+            font-size: 14px;
+            color: #D4AF37;
+            letter-spacing: 1px;
+            margin: 8px 0;
+        }
+
+        @media (max-width:700px) {
+            .hero-text h1 { font-size: 32px; }
+            .header .nav { gap: 12px; font-size: 11px; }
+            .header .nav .cta { padding: 6px 14px; font-size: 11px; }
+            .popup-content { padding: 24px 18px 20px 18px; }
+            .section-title { font-size: 26px; }
+            .stats-grid .stat .number { font-size: 28px; }
+            .menu-card .food-img { max-width: 100%; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">SMART<span>HALAL</span></div>
+        <nav class="nav">
+            <a href="#menu">Menu</a>
+            <a href="#plans">Plans</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#delivery">Delivery</a>
+            <button class="cta" onclick="openWhatsApp()">Book Now</button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="container hero">
+        <div class="hero-text">
+            <div class="badge"><span class="dot"></span> Fully Licensed · CR: 1010648921</div>
+            <h1>Premium <span>Halal Meals</span>,<br />Delivered Fresh Daily</h1>
+            <p>Chef-crafted, nutritionist-approved — certified halal and delivered across Saudi Arabia.</p>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+                <button class="btn-secondary" onclick="openWhatsApp()">Subscribe Now</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="icon-big">🍽️</div>
+            <h3>SmartHalal Kitchen</h3>
+            <p>Riyadh · Al Malaz</p>
+            <p style="font-size:10px; color:rgba(255,255,255,0.02); margin-top:6px;">Premium · Halal · Daily Fresh</p>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="container" style="padding:10px 0;">
+        <div class="stats-grid">
+            <div class="stat"><div class="number">5000+</div><div class="label">Happy Customers</div></div>
+            <div class="stat"><div class="number">50+</div><div class="label">Weekly Dishes</div></div>
+            <div class="stat"><div class="number">7</div><div class="label">Cities Served</div></div>
+            <div class="stat"><div class="number">100%</div><div class="label">Halal Certified</div></div>
+        </div>
+    </section>
+
+    <!-- WHY SHM -->
+    <section class="container" style="padding:10px 0;">
+        <div class="section-title">Why SmartHalal Meals</div>
+        <div class="gold-line"></div>
+        <div class="why-grid">
+            <div class="why-card"><div class="icon">🤲</div><div class="label">100% Halal</div><div class="desc">Certified by Saudi Halal Authority</div></div>
+            <div class="why-card"><div class="icon">🥩</div><div class="label">Premium Ingredients</div><div class="desc">Fresh · High quality · Daily sourced</div></div>
+            <div class="why-card"><div class="icon">🌿</div><div class="label">Daily Fresh Meals</div><div class="desc">Prepared fresh every day</div></div>
+            <div class="why-card"><div class="icon">📋</div><div class="label">Nutrition Approved</div><div class="desc">Balanced · Dietitian designed</div></div>
+            <div class="why-card"><div class="icon">❄️</div><div class="label">Temperature Controlled</div><div class="desc">Safe · Fresh delivery</div></div>
+            <div class="why-card"><div class="icon">🇸🇦</div><div class="label">Saudi-Wide Delivery</div><div class="desc">Nationwide coverage</div></div>
+            <div class="why-card"><div class="icon">🎁</div><div class="label">Luxury Packaging</div><div class="desc">Premium · Elegant · Secure</div></div>
+            <div class="why-card"><div class="icon">👑</div><div class="label">VIP Support</div><div class="desc">24/7 concierge service</div></div>
+        </div>
+    </section>
+
+    <!-- WEEKLY MENU — Updated Dishes -->
+    <section class="container" id="menu" style="padding:20px 0;">
+        <div class="section-title">This Week's Menu</div>
+        <div class="section-sub">All dishes freshly prepared, calorie-counted, and halal certified</div>
+        <div class="gold-line"></div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&h=300&fit=crop" alt="Grilled Harissa Chicken" />
+                <div class="name">Grilled Harissa Chicken</div>
+                <div class="nutrition"><strong>42g</strong> Protein · <strong>28g</strong> Carbs · <strong>14g</strong> Fat</div>
+                <span class="badge gold">High Protein · 420 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop" alt="Spiced Lamb Bowl" />
+                <div class="name">Spiced Lamb Bowl</div>
+                <div class="nutrition"><strong>35g</strong> Protein · <strong>32g</strong> Carbs · <strong>12g</strong> Fat</div>
+                <span class="badge gold">Classic · 380 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=300&fit=crop" alt="Salmon & Quinoa" />
+                <div class="name">Salmon &amp; Quinoa</div>
+                <div class="nutrition"><strong>38g</strong> Protein · <strong>35g</strong> Carbs · <strong>18g</strong> Fat</div>
+                <span class="badge gold">Omega-3 · 460 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&h=300&fit=crop" alt="Roasted Veg Tagine" />
+                <div class="name">Roasted Veg Tagine</div>
+                <div class="nutrition"><strong>12g</strong> Protein · <strong>48g</strong> Carbs · <strong>9g</strong> Fat</div>
+                <span class="badge gold">Vegan · 310 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&h=300&fit=crop" alt="Chicken Biryani Healthy" />
+                <div class="name">Chicken Biryani (Healthy)</div>
+                <div class="nutrition"><strong>36g</strong> Protein · <strong>40g</strong> Carbs · <strong>12g</strong> Fat</div>
+                <span class="badge gold">Balanced · 430 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop" alt="Lentil Comfort Soup" />
+                <div class="name">Lentil Comfort Soup</div>
+                <div class="nutrition"><strong>14g</strong> Protein · <strong>45g</strong> Carbs · <strong>6g</strong> Fat</div>
+                <span class="badge gold">Light · 280 cal</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXTRA UNIQUE DISHES SECTION -->
+    <section class="container" style="padding:10px 0;">
+        <div class="section-title">Chef's Specials</div>
+        <div class="gold-line"></div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop" alt="Grilled Steak with Veggies" />
+                <div class="name">Grilled Steak with Veggies</div>
+                <div class="nutrition"><strong>45g</strong> Protein · <strong>25g</strong> Carbs · <strong>18g</strong> Fat</div>
+                <span class="badge gold">Premium · 500 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=400&h=300&fit=crop" alt="Mediterranean Chicken Bowl" />
+                <div class="name">Mediterranean Chicken Bowl</div>
+                <div class="nutrition"><strong>40g</strong> Protein · <strong>30g</strong> Carbs · <strong>14g</strong> Fat</div>
+                <span class="badge gold">Mediterranean · 440 cal</span>
+            </div>
+            <div class="menu-card">
+                <img class="food-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=300&fit=crop" alt="Tandoori Fish Tikka" />
+                <div class="name">Tandoori Fish Tikka</div>
+                <div class="nutrition"><strong>38g</strong> Protein · <strong>22g</strong> Carbs · <strong>16g</strong> Fat</div>
+                <span class="badge gold">Tandoori · 420 cal</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="container" id="plans" style="padding:30px 0;">
+        <div class="section-title">Choose Your Plan</div>
+        <div class="section-sub">Flexible subscriptions — pause or cancel anytime</div>
+        <div class="gold-line"></div>
+        <div class="plans-grid">
+            <div class="plan-card" onclick="openPopup('basic')">
+                <div class="name">Essential</div>
+                <div class="price">—</div>
+                <ul><li>7 meals/week</li><li>Nutrition tracking</li><li>Delivery included</li><li>Weekly menu choice</li></ul>
+                <button class="btn-plan">View Details</button>
+            </div>
+            <div class="plan-card popular" onclick="openPopup('standard')">
+                <span class="badge badge-popular">★ MOST POPULAR</span>
+                <div class="name">Balance</div>
+                <div class="price">—</div>
+                <ul><li>14 meals/week</li><li>Nutrition tracking</li><li>Flexible delivery</li><li>Meal customization</li></ul>
+                <button class="btn-plan">View Details</button>
+            </div>
+            <div class="plan-card" onclick="openPopup('premium')">
+                <span class="badge badge-limited">✦ BEST VALUE</span>
+                <div class="name">Premium</div>
+                <div class="price">—</div>
+                <ul><li>21 meals/week</li><li>Premium dishes</li><li>Priority delivery</li><li>Dietitian call</li></ul>
+                <button class="btn-plan">View Details</button>
+            </div>
+            <div class="plan-card ultra" onclick="openPopup('ultra')">
+                <span class="badge badge-vip">✦ VIP ELITE</span>
+                <span class="badge badge-limited" style="top:38px; right:14px;">Limited Seats</span>
+                <div class="name">Ultra Premium</div>
+                <div class="price">—</div>
+                <ul><li>35 meals/week</li><li>Fully customizable</li><li>Live GPS tracking</li><li>VIP Concierge</li></ul>
+                <button class="btn-plan">View Details</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-content">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <h2 id="pop-title">Essential Plan</h2>
+            <div class="price-pop" id="pop-price">Flexible Pricing</div>
+            <div id="pop-body">
+                <ul>
+                    <li>7 meals per week</li>
+                    <li>Nutrition tracking included</li>
+                    <li>Free delivery</li>
+                    <li>Weekly menu choice</li>
+                    <li>Perfect for busy professionals</li>
+                </ul>
+            </div>
+            <button class="btn-pop" onclick="closePopup(); openWhatsApp();">Subscribe Now</button>
+        </div>
+    </div>
+
+    <!-- FOOD GALLERY -->
+    <section class="container" style="padding:20px 0;">
+        <div class="section-title">Premium Food Gallery</div>
+        <div class="gold-line"></div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=200&h=150&fit=crop" alt="Breakfast" />
+                <div class="label">Breakfast</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&h=150&fit=crop" alt="Lunch" />
+                <div class="label">Lunch</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1556761223-4c4282c73f77?w=200&h=150&fit=crop" alt="Dinner" />
+                <div class="label">Dinner</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1593095948071-474c5cc2989f?w=200&h=150&fit=crop" alt="Snacks" />
+                <div class="label">Snacks</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1559839914-17aae19a3c71?w=200&h=150&fit=crop" alt="Detox" />
+                <div class="label">Detox</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1613429679602-195c3ae2a489?w=200&h=150&fit=crop" alt="Shakes" />
+                <div class="label">Shakes</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1563729784474-e77d69acf739?w=200&h=150&fit=crop" alt="Desserts" />
+                <div class="label">Desserts</div>
+            </div>
+            <div class="gallery-item">
+                <img class="food-img" src="https://images.unsplash.com/photo-1581276879432-15e7a3f7cd5d?w=200&h=150&fit=crop" alt="Luxury Packaging" />
+                <div class="label">Luxury Packaging</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERY ZONES -->
+    <section class="container" id="delivery" style="padding:20px 0;">
+        <div class="section-title">Delivery Zones</div>
+        <div class="section-sub">Serving major Saudi cities with reliable same-day delivery</div>
+        <div class="gold-line"></div>
+        <div class="delivery-grid">
+            <div class="delivery-city"><div class="city">Riyadh</div><div class="status"><span class="yes">● Same Day</span></div></div>
+            <div class="delivery-city"><div class="city">Jeddah</div><div class="status"><span class="yes">● Same Day</span></div></div>
+            <div class="delivery-city"><div class="city">Dammam</div><div class="status"><span class="yes">● Same Day</span></div></div>
+            <div class="delivery-city"><div class="city">Khobar</div><div class="status"><span class="yes">● Same Day</span></div></div>
+            <div class="delivery-city"><div class="city">Jubail</div><div class="status"><span class="yes">● Same Day</span></div></div>
+            <div class="delivery-city"><div class="city">Makkah</div><div class="status"><span class="soon">● Coming Soon</span></div></div>
+            <div class="delivery-city"><div class="city">Madinah</div><div class="status"><span class="soon">● Coming Soon</span></div></div>
+        </div>
+    </section>
+
+    <!-- TRUSTED PAYMENTS -->
+    <section class="container" style="padding:10px 0;">
+        <div class="section-title">Trusted Payments</div>
+        <div class="gold-line"></div>
+        <div class="payment-grid">
+            <div class="payment-item"><span class="icon">💳</span> Mada</div>
+            <div class="payment-item"><span class="icon">📱</span> STC Pay</div>
+            <div class="payment-item"><span class="icon">🍏</span> Apple Pay</div>
+            <div class="payment-item"><span class="icon">💳</span> Visa</div>
+            <div class="payment-item"><span class="icon">💳</span> Mastercard</div>
+            <div class="payment-item"><span class="icon">🏦</span> Sadad</div>
+        </div>
+        <p style="text-align:center; font-size:11px; color:rgba(255,255,255,0.05); letter-spacing:1px;">All transactions are encrypted and secure</p>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="container" style="padding:10px 0;">
+        <div class="section-title">Certified &amp; Trusted</div>
+        <div class="gold-line"></div>
+        <div class="cert-grid">
+            <div class="cert-item"><span class="icon">✅</span> Halal Certified</div>
+            <div class="cert-item"><span class="icon">✅</span> SFDA Approved</div>
+            <div class="cert-item"><span class="icon">✅</span> SAMA Compliant</div>
+            <div class="cert-item"><span class="icon">✅</span> MOCI Registered</div>
+            <div class="cert-item"><span class="icon">✅</span> SASO Certified</div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="container" id="reviews" style="padding:20px 0;">
+        <div class="section-title">What Our Customers Say</div>
+        <div class="gold-line"></div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"The quality is exceptional. Every meal arrives fresh and the halal certification gives me complete peace of mind."</div><div class="name">Ahmed Al-Rashid · Riyadh</div></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"Finally a meal service that understands Saudi tastes! The spiced lamb bowl is absolutely incredible."</div><div class="name">Fatima Al-Zahrani · Jeddah</div></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"The nutrition tracking helped me lose 8kg in 3 months while eating delicious food. Highly recommend!"</div><div class="name">Omar Al-Ghamdi · Dammam</div></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"Best meal service in Saudi. Fresh, halal, and always on time. I've been a subscriber for over a year."</div><div class="name">Sara Al-Otaibi · Riyadh</div></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"I recommend SmartHalal to all my colleagues. The food quality is unmatched and the service is excellent."</div><div class="name">Mohammed Al-Saud · Khobar</div></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><div class="text">"Finally found a halal meal service that actually delivers on taste and nutrition. 10/10."</div><div class="name">Nora Al-Hassan · Jeddah</div></div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="container">
+        <div class="final-cta">
+            <h2>Start Your Healthy Journey Today</h2>
+            <p>Limited premium subscription slots available</p>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="openWhatsApp()">Subscribe Now</button>
+                <button class="btn-secondary" onclick="openWhatsApp()">WhatsApp Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="container footer">
+        <div class="brand">SMART HALAL MEALS</div>
+        <div class="tag">Healthy. Halal. Delivered.</div>
+        <div class="contact">📞 +966 54 829 3317</div>
+        <div class="cities">
+            <span>Riyadh</span><span>Jeddah</span><span>Dammam</span>
+            <span>Khobar</span><span>Jubail</span><span>Makkah</span><span>Madinah</span>
+        </div>
+        <div class="copy">CR: 1010648921 · Al Malaz, Riyadh · 🇸🇦</div>
+    </footer>
+
+    <script>
+        function openPopup(plan) {
+            const popup = document.getElementById('popup');
+            const title = document.getElementById('pop-title');
+            const price = document.getElementById('pop-price');
+            const body = document.getElementById('pop-body');
+
+            const plans = {
+                basic: { title: 'Essential Plan', price: 'Flexible Pricing', body: '<ul><li>7 meals per week</li><li>Nutrition tracking included</li><li>Free delivery</li><li>Weekly menu choice</li><li>Perfect for busy professionals</li></ul>' },
+                standard: { title: 'Balance Plan', price: 'Flexible Pricing', body: '<ul><li>14 meals per week</li><li>Nutrition tracking</li><li>Flexible delivery</li><li>Meal customization</li><li>Chef\'s weekly special</li><li>Most popular plan</li></ul>' },
+                premium: { title: 'Premium Plan', price: 'Flexible Pricing', body: '<ul><li>21 meals per week</li><li>Premium dishes</li><li>Priority delivery</li><li>Dietitian call</li><li>Free healthy snacks</li><li>Complete wellness & fitness</li></ul>' },
+                ultra: { title: 'Ultra Premium Plan', price: 'Flexible Pricing', body: '<ul><li>35 meals per week</li><li>Fully customizable</li><li>Live GPS tracking</li><li>VIP Concierge support</li><li>Dietitian call weekly</li><li>Ultimate luxury experience</li></ul>' }
+            };
+
+            const data = plans[plan];
+            title.textContent = data.title;
+            price.textContent = data.price;
+            body.innerHTML = data.body;
+            popup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openWhatsApp() {
+            alert("📞 Contact us on WhatsApp:\n+966 54 829 3317");
+            window.open('https://wa.me/966548293317', '_blank');
+        }
+
+        document.getElementById('popup').addEventListener('click', function(e) {
+            if (e.target === this) closePopup();
+        });
+    </script>
+</body>
+</html>
